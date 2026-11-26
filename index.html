@@ -5,8 +5,8 @@
   Waarom: landingspagina voor social media en direct verkeer; geen webshop nodig, verkoop loopt via bol.
   Meting: eigen beacon naar het dashboard (cookievrij) + OpenAI/ChatGPT-meetpixel (page_viewed + bol_clicks, zonder cookiebanner, keuze Floor 18 sep 2026).
   Look: volgt de cover van druk 4 (donkerblauwe titel, groene banner, lucht → gras, crème kaart).
-  Deel 2 (13 nov 2026): meldingsbalk bovenaan + blok "Binnenkort: deel 2" met aanmeldformulier.
-           Het formulier stuurt het e-mailadres naar het dashboard (POST /api/site-signup).
+  Deel 2 (20 nov 2026): staat te koop op bol. Meldingsbalk bovenaan + blok "Nieuw: deel 2" met eigen bol-knop.
+           Het aanmeldformulier van 13 nov is weg (deel 2 is er nu).
   Gerelateerd: img/cover-deel2.jpg (voorkant deel 2), img/lifestyle.jpg (hero, Canva-foto druk 4), img/cover.jpg (voorkant druk 4), img/logo.png, img/bol-top10.png (bewijs),
                img/zo-werkt-het.jpg, img/nooit-vastzitten.jpg
 -->
@@ -138,7 +138,7 @@
     .koop { background: linear-gradient(180deg, var(--lucht-licht), var(--gras-licht)); text-align: center; }
     .koop .deel2 { margin-top: 26px; font-weight: 700; color: var(--groen-donker); }
 
-    /* ---------- Deel 2: meldingsbalk + aanmeldblok (kleuren van de deel 2-cover) ---------- */
+    /* ---------- Deel 2: meldingsbalk + blok met koopknop (kleuren van de deel 2-cover) ---------- */
     .melding { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; background: var(--zand); color: var(--navy); border-bottom: 3px solid var(--navy); text-align: center; font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; padding: 12px 16px; text-decoration: none; font-size: 1.12rem; }
     .melding span { background: var(--navy); color: #fff; border-radius: 999px; padding: 5px 16px; font-size: .98rem; white-space: nowrap; }   /* ziet eruit als knop */
     .melding:hover span { background: var(--navy-donker); }
@@ -149,16 +149,6 @@
     .deel2-blok h2 { text-align: left; }
     .deel2-blok .banner { margin-bottom: 10px; }
     .deel2-blok p { margin-bottom: 14px; max-width: 34em; }
-    .aanmeld { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .aanmeld input[type=email] { flex: 1 1 230px; font: inherit; padding: 13px 18px; border: 2px solid var(--navy); border-radius: 999px; background: #fff; color: var(--inkt); }
-    .aanmeld button { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 600; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; }
-    .aanmeld button:hover { background: var(--navy-donker); }
-    .aanmeld button:disabled { opacity: .6; cursor: default; }
-    .aanmeld .vangnet { position: absolute; left: -9999px; }   /* onzichtbaar veld tegen spamrobots */
-    .aanmeld-klein { font-size: .88rem; color: var(--grijs); margin-top: 10px; }
-    .aanmeld-uitkomst { font-weight: 800; margin-top: 12px; min-height: 1.6em; }
-    .aanmeld-uitkomst.goed { color: var(--groen-donker); }
-    .aanmeld-uitkomst.fout { color: var(--rood); }
     .koop .deel2 a { color: inherit; }
 
     footer { text-align: center; padding: 28px 20px; color: #777; font-size: .9rem; background: #fff; }
@@ -174,8 +164,8 @@
 </head>
 <body>
 
-  <!-- ===== Meldingsbalk: deel 2 komt eraan ===== -->
-  <a class="melding" href="#deel2">Binnenkort: deel 2, De Dierentuin! <span>Krijg een seintje</span></a>
+  <!-- ===== Meldingsbalk: deel 2 is er ===== -->
+  <a class="melding" href="#deel2">Nieuw: deel 2, De Dierentuin! <span>Bekijk deel 2</span></a>
 
   <!-- ===== Topbalk: logo ===== -->
   <div class="top">
@@ -203,22 +193,17 @@
     </div>
   </header>
 
-  <!-- ===== Binnenkort: deel 2 + aanmelden voor een seintje ===== -->
+  <!-- ===== Nieuw: deel 2 + eigen koopknop naar bol ===== -->
   <section class="deel2-blok" id="deel2">
     <div class="inner">
       <img class="cover" src="img/cover-deel2.jpg" alt="Voorkant van Sudohint deel 2, De Dierentuin">
       <div>
-        <div class="banner">Binnenkort · Deel 2</div>
-        <h2>De Dierentuin komt eraan!</h2>
+        <div class="banner">Nieuw · Deel 2</div>
+        <h2>De Dierentuin is er!</h2>
         <p>De verzorger is zijn plattegrond kwijt en niemand weet meer waar de dieren horen. In deel 2 help je de tijger, de panda en de giraf terug naar hun plek, in 40 nieuwe puzzels van makkelijk tot zeer moeilijk.</p>
-        <p><strong>Wil je weten wanneer je deel 2 kunt bestellen?</strong> Laat je e-mailadres achter, dan krijg je een bericht zodra het zover is.</p>
-        <form class="aanmeld" id="aanmeld-deel2" novalidate>
-          <input type="email" name="email" placeholder="jouw@email.nl" autocomplete="email" aria-label="Je e-mailadres" required>
-          <input class="vangnet" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Houd me op de hoogte</button>
-        </form>
-        <p class="aanmeld-uitkomst" id="aanmeld-uitkomst" role="status"></p>
-        <p class="aanmeld-klein">We gebruiken je e-mailadres alleen voor dit ene bericht over deel 2.</p>
+        <!-- data-deel="2": deze knop houdt zijn eigen link (zie script onderaan) -->
+        <a class="btn-bol bol-link" data-knop="deel2" data-deel="2" href="https://www.bol.com/nl/nl/p/sudohint-puzzelboek-deel-2-de-dierentuin-vrolijk-alternatief-voor-de-moordmysterie-puzzels-40-logische-puzzels-met-dieren-en-hints-voor-volwassenen-en-kinderen/9300000448269182/" target="_blank" rel="noopener">Bestel deel 2 op bol.com&nbsp;→</a>
+        <p class="prijs">€ 14,95 · de levertijd zie je op bol</p>
       </div>
     </div>
   </section>
@@ -304,7 +289,7 @@
     <p class="intro">Sudohint deel 1, De Boerderij, is verkrijgbaar op bol. Vandaag besteld, morgen in huis.</p>
     <a class="btn-bol bol-link" data-knop="eind" href="https://www.bol.com/nl/nl/p/sudohint-puzzelboek-de-boerderij-40-logische-puzzels-met-dieren-en-hints-nederlands-voor-volwassenen-en-kinderen/9300000335585086/" target="_blank" rel="noopener">Bestel op bol.com&nbsp;→</a>
     <p class="prijs">€ 14,95</p>
-    <p class="deel2">Dit is deel 1 van de Sudohint-serie. Deel 2, De Dierentuin, komt eraan: <a href="#deel2">krijg een seintje</a>.</p>
+    <p class="deel2">Dit is deel 1 van de Sudohint-serie. Deel 2, De Dierentuin, is er nu ook: <a href="#deel2">bekijk deel 2</a>.</p>
   </section>
 
   <footer>
@@ -314,9 +299,10 @@
 
   <script>
     // Eén plek voor de bol-link: vul hieronder de URL van je productpagina in.
-    // Alle koopknoppen (topbalk, hero en onderaan) pakken hem automatisch op.
+    // Alle koopknoppen van deel 1 (topbalk, hero en onderaan) pakken hem automatisch op.
+    // De knop van deel 2 heeft data-deel="2" en houdt de link uit zijn eigen href.
     const BOL_URL = "https://www.bol.com/nl/nl/p/sudohint-puzzelboek-de-boerderij-40-logische-puzzels-met-dieren-en-hints-nederlands-voor-volwassenen-en-kinderen/9300000335585086/";
-    document.querySelectorAll(".bol-link").forEach(a => { a.href = BOL_URL; });
+    document.querySelectorAll(".bol-link:not([data-deel])").forEach(a => { a.href = BOL_URL; });
 
     // ── Meting: bezoek + bol-klik naar het eigen dashboard ──
     // Geen cookies. Per browsersessie een willekeurig id, zodat het dashboard
@@ -359,43 +345,6 @@
     }
 
     stuur("view");
-
-    // ── Aanmelden voor het bericht over deel 2 ──
-    // Stuurt het e-mailadres naar het dashboard. text/plain = geen preflight,
-    // net als de beacon hierboven. Het onzichtbare veld "website" blijft bij
-    // echte bezoekers leeg; robots vullen het in en worden zo overgeslagen.
-    const AANMELD_URL = "https://zealous-stingray-306.eu-west-1.convex.site/api/site-signup";
-    const formulier = document.getElementById("aanmeld-deel2");
-    const uitkomst = document.getElementById("aanmeld-uitkomst");
-    function meld(tekst, soort) {
-      uitkomst.textContent = tekst;
-      uitkomst.className = "aanmeld-uitkomst " + soort;
-    }
-    formulier.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = formulier.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        meld("Vul een geldig e-mailadres in.", "fout");
-        return;
-      }
-      if (formulier.website.value) { meld("Gelukt! Je krijgt een bericht zodra deel 2 te bestellen is.", "goed"); return; }
-      const knop = formulier.querySelector("button");
-      knop.disabled = true;
-      try {
-        const antwoord = await fetch(AANMELD_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ email, lijst: "deel2", session: sessie || undefined, source: bron() }),
-        });
-        if (!antwoord.ok) throw new Error("status " + antwoord.status);
-        formulier.reset();
-        meld("Gelukt! Je krijgt een bericht zodra deel 2 te bestellen is.", "goed");
-      } catch (fout) {
-        meld("Dat lukte niet. Probeer het later nog eens of mail naar info@sudohint.nl.", "fout");
-      } finally {
-        knop.disabled = false;
-      }
-    });
 
     // ── ChatGPT-meetpixel: page_viewed bij laden (doet de pixel niet vanzelf),
     //    custom event "bol_clicks" bij elke bol-knop = de conversie waar ChatGPT op richt.
